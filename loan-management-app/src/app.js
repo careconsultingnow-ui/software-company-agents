@@ -1964,12 +1964,82 @@ document.getElementById('btn-reset-demo')?.addEventListener('click', () => {
   }
 });
 
+// Theme Slider & Palette Controller
+const THEMES = [
+  { id: 'gold-dollar', name: 'Gold & Dollar', icon: 'currency' },
+  { id: 'light-pure', name: 'Pure Light', icon: 'sun' },
+  { id: 'light-slate', name: 'Slate Light', icon: 'sun' },
+  { id: 'light-warm', name: 'Warm Sand', icon: 'palette' },
+  { id: 'dark', name: 'Midnight Dark', icon: 'moon' }
+];
+
+function applyThemeStep(stepIndex) {
+  const step = Math.max(0, Math.min(4, parseInt(stepIndex, 10) || 0));
+  const theme = THEMES[step];
+
+  // Set attribute on document element
+  document.documentElement.setAttribute('data-theme', theme.id);
+
+  // Update slider input value
+  const slider = document.getElementById('theme-slider-input');
+  if (slider) slider.value = step;
+
+  // Update theme name label
+  const label = document.getElementById('theme-slider-name');
+  if (label) label.textContent = theme.name;
+
+  // Update step labels active state
+  document.querySelectorAll('.theme-step-label').forEach((el) => {
+    const elStep = parseInt(el.dataset.step, 10);
+    el.classList.toggle('active', elStep === step);
+  });
+
+  // Update icon
+  const iconContainer = document.getElementById('theme-slider-icon');
+  if (iconContainer) {
+    if (theme.id === 'gold-dollar') {
+      iconContainer.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>`;
+    } else if (theme.id === 'dark') {
+      iconContainer.innerHTML = `<svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>`;
+    } else if (theme.id === 'light-warm') {
+      iconContainer.innerHTML = `<svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`;
+    } else {
+      iconContainer.innerHTML = `<svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+    }
+  }
+
+  // Persist preference
+  localStorage.setItem('lendtrack_theme_step', step.toString());
+}
+
+function initThemeSlider() {
+  const savedStep = localStorage.getItem('lendtrack_theme_step');
+  // Default to step 0 ('gold-dollar') as requested by Patrick!
+  const initialStep = savedStep !== null ? parseInt(savedStep, 10) : 0;
+  applyThemeStep(initialStep);
+
+  const slider = document.getElementById('theme-slider-input');
+  if (slider) {
+    slider.addEventListener('input', (e) => {
+      applyThemeStep(e.target.value);
+    });
+  }
+
+  document.querySelectorAll('.theme-step-label').forEach((el) => {
+    el.addEventListener('click', () => {
+      const step = parseInt(el.dataset.step, 10);
+      applyThemeStep(step);
+    });
+  });
+}
+
 // Tab Buttons Click Handlers
 document.querySelectorAll('.nav-tab-btn').forEach(btn => {
   btn.addEventListener('click', () => switchTab(btn.dataset.tab));
 });
 
 // Initialize App
+initThemeSlider();
 switchTab('dashboard');
 updateHeaderTicker();
 console.log('LendTrack Loan Management Core initialized successfully.');

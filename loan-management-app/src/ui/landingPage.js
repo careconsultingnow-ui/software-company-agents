@@ -13,11 +13,11 @@ export function renderLandingPageView() {
           <span style="font-size: 0.775rem; font-weight: 700; color: #34D399; letter-spacing: 0.05em; text-transform: uppercase;">Built for Private Lenders & Micro-Agencies</span>
         </div>
 
-        <h1 style="font-size: 2.85rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 1.25rem; color: #FFFFFF;">
+        <h1 style="font-size: 2.85rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 1.25rem; color: var(--text-main);">
           Know exactly <span style="background: linear-gradient(135deg, #34D399, #10B981); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">who owes you what.</span>
         </h1>
 
-        <p style="font-size: 1.15rem; color: #94A3B8; max-width: 720px; margin: 0 auto 2.25rem auto; line-height: 1.6;">
+        <p style="font-size: 1.15rem; color: var(--text-muted); max-width: 720px; margin: 0 auto 2.25rem auto; line-height: 1.6;">
           Loan tracking software for credit unions, small lenders, and businesses that offer financing. Replace fragile spreadsheets and handwritten notebooks in a day.
         </p>
 
@@ -70,7 +70,7 @@ export function renderLandingPageView() {
       </section>
 
       <!-- Interactive Loss Prevention Calculator -->
-      <section class="card" style="margin-bottom: 4rem; padding: 2.25rem; border-color: rgba(16, 185, 129, 0.3); background: linear-gradient(180deg, rgba(19, 29, 49, 0.9) 0%, rgba(11, 18, 32, 0.95) 100%);">
+      <section class="card" style="margin-bottom: 4rem; padding: 2.25rem; border-color: rgba(16, 185, 129, 0.3); background: var(--bg-card);">
         <div style="display: flex; flex-direction: column; md:flex-row; gap: 2rem; align-items: center;">
           <div style="flex: 1;">
             <div class="badge badge-active" style="margin-bottom: 0.75rem;">ROI Estimator</div>
@@ -82,17 +82,17 @@ export function renderLandingPageView() {
             <div style="margin-bottom: 1.25rem;">
               <div style="display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: 0.5rem;">
                 <span style="color: var(--text-muted);">Active Borrowers Managed:</span>
-                <span style="font-weight: 800; font-family: var(--font-mono); color: #34D399;" id="calc-borrowers-val">60</span>
+                <span style="font-weight: 800; font-family: var(--font-mono); color: var(--kpi-green);" id="calc-borrowers-val">60</span>
               </div>
               <input type="range" id="calc-borrowers-slider" min="15" max="300" step="5" value="60" style="width: 100%; accent-color: #10B981; cursor: pointer;">
             </div>
           </div>
 
-          <div style="background: rgba(0, 0, 0, 0.4); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 1.5rem 2rem; text-align: center; min-width: 280px;">
+          <div style="background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 1.5rem 2rem; text-align: center; min-width: 280px;">
             <div style="font-size: 0.775rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em; margin-bottom: 0.35rem;">
               Estimated Monthly Savings
             </div>
-            <div style="font-size: 2.25rem; font-weight: 800; color: #34D399; font-family: var(--font-mono); margin-bottom: 0.35rem;" id="calc-savings-display">
+            <div style="font-size: 2.25rem; font-weight: 800; color: var(--kpi-green); font-family: var(--font-mono); margin-bottom: 0.35rem;" id="calc-savings-display">
               $ 650.00 BZD
             </div>
             <div style="font-size: 0.75rem; color: var(--text-dim);">
@@ -232,26 +232,26 @@ export function renderLandingPageView() {
         </div>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem;">
-          <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-              <span style="font-weight: 700; font-size: 0.825rem; color: #34D399;">Initial Outreach (Cold WhatsApp)</span>
+              <span style="font-weight: 700; font-size: 0.825rem; color: var(--kpi-green);">Initial Outreach (Cold WhatsApp)</span>
               <button class="btn btn-sm btn-secondary copy-btn" data-text="Hi [Name], I build loan management software for lenders in Belize. If you're tracking loans in Excel or a notebook, it automatically builds repayment schedules, flags late payers, and prints receipts. I have a live demo with sample data. Can I show you in 10 minutes? No obligation.">
                 Copy
               </button>
             </div>
-            <p style="font-size: 0.85rem; color: #E2E8F0; line-height: 1.5; font-style: italic;">
+            <p style="font-size: 0.85rem; color: var(--text-main); line-height: 1.5; font-style: italic;">
               "Hi [Name], I build loan management software for lenders in Belize. If you're tracking loans in Excel or a notebook, it automatically builds repayment schedules, flags late payers, and prints receipts. I have a live demo with sample data. Can I show you in 10 minutes? No obligation."
             </p>
           </div>
 
-          <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
               <span style="font-weight: 700; font-size: 0.825rem; color: #FBBF24;">Follow-Up Message (Day 2)</span>
               <button class="btn btn-sm btn-secondary copy-btn" data-text="Hi [Name], just following up. Most lenders I show this to say the overdue list alone saves them hours each week. Happy to do a quick call or send the demo link.">
                 Copy
               </button>
             </div>
-            <p style="font-size: 0.85rem; color: #E2E8F0; line-height: 1.5; font-style: italic;">
+            <p style="font-size: 0.85rem; color: var(--text-main); line-height: 1.5; font-style: italic;">
               "Hi [Name], just following up. Most lenders I show this to say the overdue list alone saves them hours each week. Happy to do a quick call or send the demo link."
             </p>
           </div>

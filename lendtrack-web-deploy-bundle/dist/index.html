@@ -6,8 +6,17 @@
   <title>LendTrack | Loan Management System for Private Lenders</title>
   <meta name="description" content="Modern loan tracking software for micro-lenders, credit agencies, and quick cash financing businesses. Replace spreadsheets and paper notebooks.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2310B981'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z'/></svg>">
-  <script type="module" crossorigin src="/assets/index-8Cf9Ub_y.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-T27bb6i7.css">
+  <script>
+    (function() {
+      var saved = localStorage.getItem('lendtrack_theme_step');
+      var themes = ['gold-dollar', 'light-pure', 'light-slate', 'light-warm', 'dark'];
+      var step = saved !== null ? parseInt(saved, 10) : 0;
+      var theme = themes[step] || 'gold-dollar';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <script type="module" crossorigin src="/assets/index-eWTMM2ZA.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-fKpSsWTt.css">
 </head>
 <body>
 
@@ -35,22 +44,45 @@
       <div class="header-kpi-ticker">
         <div class="ticker-item">
           <span class="ticker-label">Active Portfolio:</span>
-          <span class="ticker-value" style="color: #34D399;" id="ticker-portfolio">$0.00</span>
+          <span class="ticker-value" style="color: var(--kpi-green);" id="ticker-portfolio">$0.00</span>
         </div>
         <div style="width: 1px; height: 16px; background: var(--border-subtle);"></div>
         <div class="ticker-item">
           <span class="ticker-label">Collected (MTD):</span>
-          <span class="ticker-value" style="color: #60A5FA;" id="ticker-collected">$0.00</span>
+          <span class="ticker-value" style="color: var(--kpi-blue);" id="ticker-collected">$0.00</span>
         </div>
         <div style="width: 1px; height: 16px; background: var(--border-subtle);"></div>
         <div class="ticker-item">
           <span class="ticker-label">Delinquent (Arrears):</span>
-          <span class="ticker-value" style="color: #F87171;" id="ticker-overdue">0</span>
+          <span class="ticker-value" style="color: var(--kpi-red);" id="ticker-overdue">0</span>
         </div>
       </div>
 
       <!-- Header Actions -->
       <div class="header-actions">
+        <!-- Theme Switcher Slider -->
+        <div class="theme-slider-widget" id="theme-slider-widget" title="Slide to switch themes">
+          <div class="theme-slider-header">
+            <div class="theme-slider-left">
+              <span id="theme-slider-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              </span>
+              <span>Theme:</span>
+            </div>
+            <span class="theme-slider-name" id="theme-slider-name">Gold & Dollar</span>
+          </div>
+          <div class="theme-slider-track">
+            <input type="range" id="theme-slider-input" min="0" max="4" step="1" value="0" class="theme-slider-input" aria-label="Theme selection slider">
+          </div>
+          <div class="theme-slider-steps">
+            <span class="theme-step-label active" data-step="0">Gold</span>
+            <span class="theme-step-label" data-step="1">Pure</span>
+            <span class="theme-step-label" data-step="2">Slate</span>
+            <span class="theme-step-label" data-step="3">Warm</span>
+            <span class="theme-step-label" data-step="4">Dark</span>
+          </div>
+        </div>
+
         <!-- Currency Selector -->
         <select id="currency-select" class="form-select" style="padding: 0.35rem 0.65rem; font-size: 0.8rem; width: auto; font-weight: 600;">
           <option value="BZD ($)" selected>BZD ($)</option>
